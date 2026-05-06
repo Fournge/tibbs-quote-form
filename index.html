@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIBBS Insurance – Quote Request</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #003366 0%, #004a8d 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+      background: white; border-radius: 16px; padding: 40px 32px;
+      max-width: 500px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,51,102,0.3);
+    }
+    .header { text-align: center; margin-bottom: 32px; }
+    .badge {
+      display: inline-block; background: #003366; color: white;
+      border-radius: 10px; padding: 10px 24px; margin-bottom: 10px;
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+    }
+    .subtitle { font-size: 13px; color: #888; font-weight: 500; }
+    .progress { display: flex; gap: 6px; margin-bottom: 28px; }
+    .progress-item { flex: 1; text-align: center; }
+    .progress-bar {
+      height: 5px; border-radius: 3px; margin-bottom: 6px;
+      background: #e0e0e0; transition: background 0.3s;
+    }
+    .progress-bar.active { background: #003366; }
+    .progress-bar.done { background: #4CAF50; }
+    .progress-label { font-size: 11px; font-weight: 600; color: #bbb; }
+    .progress-label.active { color: #003366; }
+    .progress-label.done { color: #4CAF50; }
+    .step { display: none; }
+    .step.active { display: block; }
+    h2 { font-size: 22px; font-weight: 600; color: #003366; margin-bottom: 24px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 500; color: #333; margin-bottom: 8px; }
+    input[type=text], input[type=email], input[type=tel], input[type=date] {
+      width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0;
+      border-radius: 6px; font-size: 16px; font-family: inherit;
+      outline: none; transition: border-color 0.2s; color: #222;
+    }
+    input:focus { border-color: #003366; }
+    .row { display: flex; gap: 12px; }
+    .row .field { flex: 1; }
+    .row .field.wide { flex: 2; }
+    .radio-group { display: flex; gap: 12px; }
+    .radio-card {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 12px; border-radius: 8px; cursor: pointer;
+      border: 2px solid #e0e0e0; background: white;
+      font-weight: 600; font-size: 15px; color: #666;
+      transition: all 0.2s; user-select: none;
+    }
+    .radio-card.selected { border-color: #003366; background: #f0f4ff; color: #003366; }
+    .nav { display: flex; gap: 12px; margin-top: 32px; }
+    .btn {
+      flex: 1; padding: 12px 20px; border-radius: 6px;
+      font-size: 16px; font-weight: 600; cursor: pointer; border: none;
+    }
+    .btn-outline { background: white; border: 2px solid #003366; color: #003366; }
+    .btn-outline:hover { background: #f0f4ff; }
+    .btn-primary { background: #003366; color: white; }
+    .btn-primary:hover { background: #002244; }
+    .footer {
+      text-align: center; margin-top: 24px; padding-top: 16px;
+      border-top: 1px solid #e0e0e0; font-size: 12px; color: #999;
+    }
+    .footer strong { color: #003366; }
+    .success { text-align: center; padding: 52px 36px; }
+    .checkmark { font-size: 48px; color: #003366; margin-bottom: 16px; }
+    .success h2 { font-size: 28px; margin-bottom: 12px; }
+    .success p { font-size: 16px; color: #666; line-height: 1.6; margin-bottom: 24px; }
+    .referral-box {
+      padding: 14px; background: #f5f8ff; border-radius: 8px;
+      font-size: 13px; color: #555;
+    }
+  </style>
+</head>
+<body>
+<div class="card" id="formCard">
+
+  <div class="header">
+    <div class="badge">TIBBS Insurance Agency</div>
+    <p class="subtitle">Quote Request</p>
+  </div>
+
+  <div class="progress">
+    <div class="progress-item">
+      <div class="progress-bar active" id="bar1"></div>
+      <span class="progress-label active" id="lbl1">👤 Personal</span>
+    </div>
+    <div class="progress-item">
+      <div class="progress-bar" id="bar2"></div>
+      <span class="progress-label" id="lbl2">📬 Contact</span>
+    </div>
+    <div class="progress-item">
+      <div class="progress-bar" id="bar3"></div>
+      <span class="progress-label" id="lbl3">🏠 Home</span>
+    </div>
+    <div class="progress-item">
+      <div class="progress-bar" id="bar4"></div>
+      <span class="progress-label" id="lbl4">🚗 Vehicle</span>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step active" id="step1">
+    <h2>Personal Information</h2>
+    <div class="field">
+      <label>First Name</label>
+      <input type="text" id="firstName" placeholder="John" />
+    </div>
+    <div class="field">
+      <label>Last Name</label>
+      <input type="text" id="lastName" placeholder="Smith" />
+    </div>
+    <div class="field">
+      <label>Date of Birth</label>
+      <input type="date" id="dob" />
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step" id="step2">
+    <h2>Contact Information</h2>
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="john@example.com" />
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="(555) 123-4567" />
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step" id="step3">
+    <h2>Home Information</h2>
+    <div class="field">
+      <label>Address</label>
+      <input type="text" id="address" placeholder="123 Main Street, Houston, TX 77001" />
+    </div>
+    <div class="field">
+      <label>Own or Rent?</label>
+      <div class="radio-group">
+        <div class="radio-card" id="ownCard" onclick="selectRentOwn('Own')">🏡 Own</div>
+        <div class="radio-card" id="rentCard" onclick="selectRentOwn('Rent')">🏢 Rent</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step" id="step4">
+    <h2>Vehicle Information</h2>
+    <div class="row">
+      <div class="field">
+        <label>Year</label>
+        <input type="text" id="autoYear" placeholder="2022" />
+      </div>
+      <div class="field wide">
+        <label>Make</label>
+        <input type="text" id="autoMake" placeholder="Honda" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Model</label>
+      <input type="text" id="autoModel" placeholder="Civic" />
+    </div>
+    <div class="field">
+      <label>VIN (Optional)</label>
+      <input type="text" id="autoVin" placeholder="1HGCM82633A123456" />
+    </div>
+  </div>
+
+  <div class="nav" id="navButtons">
+    <button class="btn btn-outline" id="backBtn" onclick="prevStep()" style="display:none">← Back</button>
+    <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next →</button>
+  </div>
+
+  <div class="footer" id="referralFooter" style="display:none">
+    Referred by: <strong id="referralName"></strong>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 1;
+  let rentOwn = '';
+  let lspName = '';
+  let lspEmail = '';
+
+  // Read URL params
+  const params = new URLSearchParams(window.location.search);
+  lspName = (params.get('lsp') || '').replace(/_/g, ' ');
+  lspEmail = params.get('lsp_email') || '';
+  if (lspName) {
+    document.getElementById('referralFooter').style.display = 'block';
+    document.getElementById('referralName').textContent = lspName;
+  }
+
+  function selectRentOwn(val) {
+    rentOwn = val;
+    document.getElementById('ownCard').classList.toggle('selected', val === 'Own');
+    document.getElementById('rentCard').classList.toggle('selected', val === 'Rent');
+  }
+
+  function updateProgress() {
+    for (let i = 1; i <= 4; i++) {
+      const bar = document.getElementById('bar' + i);
+      const lbl = document.getElementById('lbl' + i);
+      bar.className = 'progress-bar' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+      lbl.className = 'progress-label' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+    }
+    document.getElementById('backBtn').style.display = currentStep > 1 ? 'block' : 'none';
+    document.getElementById('nextBtn').textContent = currentStep === 4 ? 'Submit Quote Request' : 'Next →';
+  }
+
+  function nextStep() {
+    if (currentStep < 4) {
+      document.getElementById('step' + currentStep).classList.remove('active');
+      currentStep++;
+      document.getElementById('step' + currentStep).classList.add('active');
+      updateProgress();
+    } else {
+      submitForm();
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      document.getElementById('step' + currentStep).classList.remove('active');
+      currentStep--;
+      document.getElementById('step' + currentStep).classList.add('active');
+      updateProgress();
+    }
+  }
+
+  function submitForm() {
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9XJAz-FPVm2qDKaz7ZEO-rZyztuezSJjvEiUi70ub9OckopQkIqHfC7n_q5BS7MnW/exec';
+    const p = new URLSearchParams();
+    p.append('lspName', lspName);
+    p.append('lspEmail', lspEmail);
+    p.append('firstName', document.getElementById('firstName').value);
+    p.append('lastName', document.getElementById('lastName').value);
+    p.append('dob', document.getElementById('dob').value);
+    p.append('email', document.getElementById('email').value);
+    p.append('phone', document.getElementById('phone').value);
+    p.append('address', document.getElementById('address').value);
+    p.append('rentOwn', rentOwn);
+    p.append('autoYear', document.getElementById('autoYear').value);
+    p.append('autoMake', document.getElementById('autoMake').value);
+    p.append('autoModel', document.getElementById('autoModel').value);
+    p.append('autoVin', document.getElementById('autoVin').value);
+    p.append('timestamp', new Date().toISOString());
+
+    const img = new Image();
+    img.src = SCRIPT_URL + '?' + p.toString();
+
+    // Show success
+    document.getElementById('formCard').innerHTML = `
+      <div class="success">
+        <div class="checkmark">✓</div>
+        <h2>Quote Request Submitted</h2>
+        <p>Thank you for completing your quote request. We'll review your information and get back to you within 24 hours.</p>
+        ${lspName ? `<div class="referral-box">Referred by: <strong style="color:#003366">${lspName}</strong></div>` : ''}
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
